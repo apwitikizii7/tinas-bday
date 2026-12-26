@@ -101,28 +101,32 @@ const musicStatus = document.getElementById("music-status");
 
 musicToggle.addEventListener("click", async () => {
     if (birthdayMusic.paused) {
+        musicToggle.disabled = true;
+        musicStatus.textContent = "Starting birthday music.";
+        let timeoutId;
         try {
-            birthdayMusic.src = birthdayMusic.dataset.src;
-            await birthdayMusic.play();
+            const playAttempt = birthdayMusic.play();
+            await Promise.race([
+                playAttempt,
+                new Promise((resolve, reject) => {
+                    timeoutId = setTimeout(() => reject(new Error("Music playback timed out.")), 8000);
+                })
+            ]);
             musicToggle.setAttribute("aria-pressed", "true");
-            musicToggle.innerHTML = '<span aria-hidden="true">♫</span> Pause birthday music';
-            musicStatus.textContent = "A little music, just for your special day. ♡";
+            musicToggle.innerHTML = '<span aria-hidden="true">♫</span> Pause birthday song';
+            musicStatus.textContent = "Birthday music is playing.";
         } catch {
-            try {
-                birthdayMusic.src = birthdayMusic.dataset.fallbackSrc;
-                await birthdayMusic.play();
-                musicToggle.setAttribute("aria-pressed", "true");
-                musicToggle.innerHTML = '<span aria-hidden="true">♫</span> Pause birthday music';
-                musicStatus.textContent = "A little music, just for your special day. ♡";
-            } catch {
-                musicToggle.setAttribute("aria-pressed", "false");
-                musicStatus.textContent = "The sample could not be played. Try a browser that supports Ogg audio.";
-            }
+            birthdayMusic.pause();
+            musicToggle.setAttribute("aria-pressed", "false");
+            musicStatus.textContent = "Music could not be played. Check that an audio file is available and supported.";
+        } finally {
+            clearTimeout(timeoutId);
+            musicToggle.disabled = false;
         }
     } else {
         birthdayMusic.pause();
         musicToggle.setAttribute("aria-pressed", "false");
         musicToggle.innerHTML = '<span aria-hidden="true">♫</span> Play birthday music';
-        musicStatus.textContent = "Music paused.";
+        musicStatus.textContent = "Birthday music paused.";
     }
 });
