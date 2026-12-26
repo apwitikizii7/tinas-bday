@@ -124,32 +124,55 @@
         <div class="section-heading">
             <p class="top-label">LITTLE MOMENTS, BIG LOVE</p>
             <h2>Our Beautiful Memories</h2>
-            <p>Every picture holds a little piece of our story. Add your favorite photos here when you’re ready.</p>
+            <p>Every picture holds a little piece of our story. Tap any photo to see it up close.</p>
         </div>
 
         <div class="memory-gallery">
-            <div class="memory-photo memory-photo-tall" role="img" aria-label="Placeholder for a favorite photo of Eletina">
-                <span class="photo-flower" aria-hidden="true">🌷</span>
-                <span>Your favorite portrait</span>
-            </div>
-            <div class="memory-photo memory-photo-wide" role="img" aria-label="Placeholder for a special memory together">
-                <span class="photo-flower" aria-hidden="true">🌸</span>
-                <span>A memory together</span>
-            </div>
-            <div class="memory-photo" role="img" aria-label="Placeholder for a joyful moment">
-                <span class="photo-flower" aria-hidden="true">💐</span>
-                <span>A moment that makes us smile</span>
-            </div>
-            <div class="memory-photo memory-photo-wide" role="img" aria-label="Placeholder for a birthday celebration photo">
-                <span class="photo-flower" aria-hidden="true">🎂</span>
-                <span>Birthday celebrations</span>
-            </div>
-            <div class="memory-photo" role="img" aria-label="Placeholder for another favorite memory">
-                <span class="photo-flower" aria-hidden="true">💗</span>
-                <span>One more treasured moment</span>
-            </div>
+            <button class="memory-photo" type="button" data-gallery-index="0" aria-label="Open birthday photo 1 in large view">
+                <img src="images/img1.jpg" alt="" loading="lazy" decoding="async">
+            </button>
+            <button class="memory-photo" type="button" data-gallery-index="1" aria-label="Open birthday photo 2 in large view">
+                <img src="images/img2.jpg" alt="" loading="lazy" decoding="async">
+            </button>
+            <button class="memory-photo" type="button" data-gallery-index="2" aria-label="Open birthday photo 3 in large view">
+                <img src="images/img3.jpg" alt="" loading="lazy" decoding="async">
+            </button>
+            <button class="memory-photo" type="button" data-gallery-index="3" aria-label="Open birthday photo 4 in large view">
+                <img src="images/img4.jpg" alt="" loading="lazy" decoding="async">
+            </button>
+            <button class="memory-photo" type="button" data-gallery-index="4" aria-label="Open birthday photo 5 in large view">
+                <img src="images/img5.jpg" alt="" loading="lazy" decoding="async">
+            </button>
+            <button class="memory-photo" type="button" data-gallery-index="5" aria-label="Open birthday photo 6 in large view">
+                <img src="images/img6.jpg" alt="" loading="lazy" decoding="async">
+            </button>
+            <button class="memory-photo" type="button" data-gallery-index="6" aria-label="Open birthday photo 7 in large view">
+                <img src="images/img7.jpg" alt="" loading="lazy" decoding="async">
+            </button>
+            <button class="memory-photo" type="button" data-gallery-index="7" aria-label="Open birthday photo 8 in large view">
+                <img src="images/img8.jpg" alt="" loading="lazy" decoding="async">
+            </button>
+            <button class="memory-photo" type="button" data-gallery-index="8" aria-label="Open birthday photo 9 in large view">
+                <img src="images/img9.jpg" alt="" loading="lazy" decoding="async">
+            </button>
+            <button class="memory-photo" type="button" data-gallery-index="9" aria-label="Open birthday photo 10 in large view">
+                <img src="images/img10.jpg" alt="" loading="lazy" decoding="async">
+            </button>
         </div>
     </section>
+
+    <dialog class="memory-lightbox" id="memory-lightbox" aria-labelledby="memory-lightbox-title">
+        <h2 class="visually-hidden" id="memory-lightbox-title">Birthday memory photos</h2>
+        <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close photo viewer">&times;</button>
+        <div class="lightbox-content">
+            <button class="lightbox-nav" id="lightbox-previous" type="button" aria-label="Previous photo">&lsaquo;</button>
+            <figure class="lightbox-figure">
+                <img id="lightbox-image" alt="">
+                <figcaption id="lightbox-count" aria-live="polite"></figcaption>
+            </figure>
+            <button class="lightbox-nav" id="lightbox-next" type="button" aria-label="Next photo">&rsaquo;</button>
+        </div>
+    </dialog>
 
     <section class="story-section wish-section" id="make-a-wish">
         <div class="section-heading">
@@ -201,7 +224,7 @@
             <button class="music-button" id="music-toggle" type="button" aria-pressed="false">
                 <span aria-hidden="true">♫</span> Play birthday music
             </button>
-            <p class="visually-hidden" id="music-status" aria-live="polite"></p>
+            <p class="visually-hidden music-status" id="music-status" aria-live="polite"></p>
             <audio id="birthday-music" loop preload="none" src="music/in-da-club.mp3"></audio>
         </div>
     </section>

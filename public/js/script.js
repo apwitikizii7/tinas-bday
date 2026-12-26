@@ -27,6 +27,64 @@ function createPetal() {
 }
 
 setInterval(createPetal, 800);
+
+const memoryPhotos = Array.from(document.querySelectorAll(".memory-photo"));
+const memoryLightbox = document.getElementById("memory-lightbox");
+const lightboxImage = document.getElementById("lightbox-image");
+const lightboxCount = document.getElementById("lightbox-count");
+const lightboxClose = document.getElementById("lightbox-close");
+const lightboxPrevious = document.getElementById("lightbox-previous");
+const lightboxNext = document.getElementById("lightbox-next");
+let activeGalleryIndex = 0;
+let galleryTrigger;
+
+function showMemoryPhoto(index) {
+    activeGalleryIndex = (index + memoryPhotos.length) % memoryPhotos.length;
+    const thumbnail = memoryPhotos[activeGalleryIndex].querySelector("img");
+
+    lightboxImage.src = thumbnail.src;
+    lightboxImage.alt = `Birthday photo ${activeGalleryIndex + 1}`;
+    lightboxCount.textContent = `Photo ${activeGalleryIndex + 1} of ${memoryPhotos.length}`;
+}
+
+memoryPhotos.forEach((photo, index) => {
+    photo.addEventListener("click", () => {
+        galleryTrigger = photo;
+        showMemoryPhoto(index);
+        memoryLightbox.showModal();
+        lightboxClose.focus();
+    });
+});
+
+lightboxClose.addEventListener("click", () => memoryLightbox.close());
+lightboxPrevious.addEventListener("click", () => showMemoryPhoto(activeGalleryIndex - 1));
+lightboxNext.addEventListener("click", () => showMemoryPhoto(activeGalleryIndex + 1));
+
+memoryLightbox.addEventListener("click", (event) => {
+    if (event.target === memoryLightbox) {
+        memoryLightbox.close();
+    }
+});
+
+memoryLightbox.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        showMemoryPhoto(activeGalleryIndex - 1);
+    } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        showMemoryPhoto(activeGalleryIndex + 1);
+    } else if (event.key === "Escape") {
+        event.preventDefault();
+        memoryLightbox.close();
+    }
+});
+
+memoryLightbox.addEventListener("close", () => {
+    if (galleryTrigger && galleryTrigger.isConnected) {
+        galleryTrigger.focus();
+    }
+});
+
 const openButton = document.getElementById("open-surprise");
 const closeButton = document.getElementById("close-letter");
 const letterOverlay = document.getElementById("letter-overlay");
@@ -102,6 +160,7 @@ const musicStatus = document.getElementById("music-status");
 musicToggle.addEventListener("click", async () => {
     if (birthdayMusic.paused) {
         musicToggle.disabled = true;
+        musicStatus.classList.add("visually-hidden");
         musicStatus.textContent = "Starting birthday music.";
         let timeoutId;
         try {
@@ -118,7 +177,8 @@ musicToggle.addEventListener("click", async () => {
         } catch {
             birthdayMusic.pause();
             musicToggle.setAttribute("aria-pressed", "false");
-            musicStatus.textContent = "Music could not be played. Check that an audio file is available and supported.";
+            musicStatus.classList.remove("visually-hidden");
+            musicStatus.textContent = "Music file unavailable. Add a licensed MP3 to the music folder.";
         } finally {
             clearTimeout(timeoutId);
             musicToggle.disabled = false;
@@ -128,5 +188,6 @@ musicToggle.addEventListener("click", async () => {
         musicToggle.setAttribute("aria-pressed", "false");
         musicToggle.innerHTML = '<span aria-hidden="true">♫</span> Play birthday music';
         musicStatus.textContent = "Birthday music paused.";
+        musicStatus.classList.add("visually-hidden");
     }
 });
